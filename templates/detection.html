@@ -1,0 +1,182 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Detection
+{% endblock %}
+
+{% block head %}
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+
+<style>
+
+.camera-wrapper{
+    position:relative;
+    width:100%;
+    max-width:700px;
+    margin:auto;
+}
+
+#webcam{
+    width:100%;
+    border-radius:20px;
+    display:block;
+}
+
+#landmarkCanvas{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    z-index:2;
+}
+
+.camera-status{
+    position:absolute;
+    top:15px;
+    right:15px;
+    z-index:3;
+}
+
+</style>
+
+{% endblock %}
+
+{% block content %}
+
+<section class="detection-page">
+
+    <h1>
+        Real-Time Sign Language Detection
+    </h1>
+
+    <p class="page-description">
+
+        Place your hand in front of the camera and
+        select the recognition mode.
+
+    </p>
+
+    <div class="detection-container">
+
+        <div class="camera-wrapper">
+
+            <video
+                id="webcam"
+                autoplay
+                playsinline>
+            </video>
+
+            <canvas
+                id="landmarkCanvas">
+            </canvas>
+
+            <div
+                id="camera-status"
+                class="camera-status"
+            >
+                Waiting...
+            </div>
+
+        </div>
+
+        <canvas
+            id="canvas"
+            width="640"
+            height="480"
+            style="display:none;"
+        >
+        </canvas>
+
+        <div class="info-grid">
+
+            <div class="prediction-card">
+
+                <h3>
+                    Prediction Result
+                </h3>
+
+                <div
+                    id="prediction"
+                    class="prediction-text"
+                >
+                    Waiting...
+                </div>
+
+            </div>
+
+            <div class="hand-card">
+
+                <h3>
+                    Hands Detected
+                </h3>
+
+                <div
+                    id="hand-count"
+                    class="hand-count"
+                >
+                    0
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="mode-section">
+
+            <h3>
+                Recognition Mode
+            </h3>
+
+            <div class="mode-group">
+
+                <button
+                    id="btn-alphabet"
+                    class="mode-btn active"
+                    onclick="setMode('ALPHABET')"
+                >
+                    Alphabet
+                </button>
+
+                <button
+                    id="btn-numbers"
+                    class="mode-btn"
+                    onclick="setMode('NUMBERS')"
+                >
+                    Numbers
+                </button>
+
+                <button
+                    id="btn-words"
+                    class="mode-btn"
+                    onclick="setMode('WORDS')"
+                >
+                    Words
+                </button>
+
+            </div>
+
+            <div
+                id="mode-status"
+                class="mode-status"
+            >
+                Active Mode : ALPHABET
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script src="{{ url_for('static', filename='js/detection.js') }}"></script>
+
+{% endblock %}

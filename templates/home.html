@@ -1,0 +1,169 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Home
+{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>
+
+            Indonesian Sign Language
+            Recognition System
+
+        </h1>
+
+        <p>
+
+            A web-based system for recognizing
+            BISINDO hand gestures in real time
+            using MediaPipe and Deep Learning.
+
+        </p>
+
+        <a
+            href="{{ url_for('detection') }}"
+            class="hero-button"
+        >
+
+            Start Detection
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<section class="stats">
+
+    <div class="stats-grid">
+
+        <div class="stats-card">
+
+            <h3>26</h3>
+
+            <p>
+                Alphabet Classes
+            </p>
+
+        </div>
+
+        <div class="stats-card">
+
+            <h3>10</h3>
+
+            <p>
+                Number Classes
+            </p>
+
+        </div>
+
+        <div class="stats-card">
+
+            <h3>5</h3>
+
+            <p>
+                Word Classes
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="features">
+
+    <h2>
+
+        System Features
+
+    </h2>
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+
+            <h3>
+                Alphabet Recognition
+            </h3>
+
+            <p>
+                Detect BISINDO alphabet gestures
+                in real time.
+            </p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <h3>
+                Number Recognition
+            </h3>
+
+            <p>
+                Detect BISINDO number gestures
+                from webcam input.
+            </p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <h3>
+                Word Recognition
+            </h3>
+
+            <p>
+                Recognize dynamic BISINDO words
+                using LSTM.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="tech">
+
+    <h2>
+
+        Technologies Used
+
+    </h2>
+
+    <div class="tech-grid">
+
+        <div class="tech-card">
+            MediaPipe
+        </div>
+
+        <div class="tech-card">
+            TensorFlow
+        </div>
+
+        <div class="tech-card">
+            Flask
+        </div>
+
+        <div class="tech-card">
+            OpenCV
+        </div>
+
+        <div class="tech-card">
+            SocketIO
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

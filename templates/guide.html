@@ -1,0 +1,121 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Guide
+{% endblock %}
+
+{% block content %}
+
+<section class="guide-section">
+
+    <h1>
+        BISINDO Sign Language Guide
+    </h1>
+
+    <p class="page-description">
+
+        Reference examples taken directly from
+        the dataset used by the system.
+
+    </p>
+
+    <!-- Alphabet -->
+
+    <div class="guide-category">
+
+        <h2>
+            Alphabet
+        </h2>
+
+        <div class="guide-grid">
+
+            {% for item in alphabet_data %}
+
+            <div class="guide-card">
+
+                <img
+                    src="/dataset/alphabet/dataset_huruf/asl_alphabet_train/{{ item.folder }}/{{ item.file }}"
+                    alt="{{ item.label }}"
+                >
+
+                <h3>
+                    {{ item.label }}
+                </h3>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+    <!-- Numbers -->
+
+    <div class="guide-category">
+
+        <h2>
+            Numbers
+        </h2>
+
+        <div class="guide-grid">
+
+            {% for item in digit_data %}
+
+            <div class="guide-card">
+
+                <img
+                    src="/dataset/digit/dataset_angka/Dataset/{{ item.folder }}/{{ item.file }}"
+                    alt="{{ item.label }}"
+                >
+
+                <h3>
+                    {{ item.label }}
+                </h3>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+    <!-- Words -->
+
+    <div class="guide-category">
+
+        <h2>
+            Words
+        </h2>
+
+        <div class="guide-grid">
+
+            {% for item in words_data %}
+
+            <div class="guide-card">
+
+                <video controls>
+
+                    <source
+                        src="/dataset/words/dataset_kata/{{ item.folder }}/{{ item.file }}"
+                        type="video/mp4"
+                    >
+
+                </video>
+
+                <h3>
+                    {{ item.label }}
+                </h3>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

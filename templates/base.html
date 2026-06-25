@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        {% block title %}{% endblock %} |
+        Indonesian Sign Language Recognition System
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+    {% block head %}
+    {% endblock %}
+
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="logo">
+
+            Indonesian Sign Language
+
+        </div>
+
+        <div
+            class="hamburger"
+            id="hamburger"
+        >
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+        </div>
+
+        <ul
+            class="nav-links"
+            id="nav-links"
+        >
+
+            <li>
+                <a href="{{ url_for('home') }}">
+                    Home
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ url_for('detection') }}">
+                    Detection
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ url_for('guide') }}">
+                    Guide
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ url_for('about') }}">
+                    About
+                </a>
+            </li>
+
+        </ul>
+
+        <a
+            href="{{ url_for('detection') }}"
+            class="start-btn"
+        >
+            Start Detection
+        </a>
+
+    </nav>
+
+    <main>
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+    <footer>
+
+        <div class="footer-content">
+
+            <p>
+                Indonesian Sign Language Recognition System
+            </p>
+
+            <p>
+                BISINDO Recognition using Deep Learning
+            </p>
+
+        </div>
+
+    </footer>
+
+    <script>
+
+        const hamburger =
+            document.getElementById(
+                "hamburger"
+            );
+
+        const navLinks =
+            document.getElementById(
+                "nav-links"
+            );
+
+        hamburger.addEventListener(
+            "click",
+            () => {
+
+                navLinks.classList.toggle(
+                    "show"
+                );
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>
